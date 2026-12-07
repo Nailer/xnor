@@ -10,7 +10,8 @@ Read the lines in quotes; do what the lines in italics say.
 ## Before you record
 
 - Browser window about 1440 × 900, zoom 100%, dark theme. Close other tabs.
-- Open three tabs: the public web app, the fork app (`http://localhost:5198`), and the OKX explorer.
+- Open two tabs: the public web app and the fork app (`http://localhost:5198`).
+- On the fork, transaction links lead to the OKX explorer, which cannot see the fork. Don't click them on camera. If a fork page says the gas helper is offline, reload it once.
 - Record the screen with your voice (macOS: press Cmd + Shift + 5, choose "Record Entire Screen", Options, Microphone: your mic).
 - Speak slowly. If you stumble, keep going: you can cut it later.
 
@@ -50,7 +51,7 @@ _Press **See the bounties**, open **Majority of three**, point at the claims._
 
 _Press **Catch it**, then **Ask the processor**, then **Catch it for free**. Wait for "Caught: the claim is broken"._
 
-"Asking is free. Sending the check makes it count: a gas helper pays, X Layer runs the row inside the Xnor contract, the claim breaks and the deposit goes to me, in one transaction."
+"Asking is free. Sending the check makes it count: a gas helper pays, X Layer runs the row inside the Xnor contract, and the claim breaks, all in one transaction. Its deposit refills the gas helper's tank, so the next catch is free too."
 
 ## 1:50 – 2:25 Who pays, and why it stays honest
 
