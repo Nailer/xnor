@@ -120,9 +120,9 @@ Not used: FabX, TapeCode, TapeSend. DeWEB: the on-chain build is ready and passe
 
 ## Access links
 
-- Web app: _added at launch_
-- Source code: _added at launch_
-- Demo video: _added at launch_
+- Web app: https://xnor-lemon.vercel.app
+- Source code: https://github.com/Nailer/xnor
+- Demo video: _added after recording_
 
 ## What was built during the event
 

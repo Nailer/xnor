@@ -10,8 +10,8 @@ Built for X Layer TapeOut Accelerate (Oct 16 – Dec 7, 2026), in the developer 
 
 | | |
 | --- | --- |
-| Try it, no wallet needed | _web app: link added at launch_ |
-| Demo video (3 min) | _link added at launch_ |
+| Try it, no wallet needed | [xnor-lemon.vercel.app](https://xnor-lemon.vercel.app) |
+| Demo video (3 min) | _link added after recording_ |
 | For judges | [docs/SUBMISSION.md](docs/SUBMISSION.md), [docs/FEATURES.md](docs/FEATURES.md) |
 | Launching it | [docs/DEPLOY.md](docs/DEPLOY.md) |
 
