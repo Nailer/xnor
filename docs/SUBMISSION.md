@@ -24,7 +24,7 @@ Anyone can post a **spec**: the answer they want for every input row, up to 12 i
 
 A builder who owns a TapeOut circuit can **claim** it matches a spec, with a small deposit. The Xnor contract checks the claim against TapeOut itself: the processor must be listed by the TapeOut factory, the pins must match, the circuit must have no memory and the claimant must own it. Then X Layer runs one random row through the circuit's own processor, on the spot.
 
-After that, **anyone can check any row**. Asking is free (an `eval` call, compared on two nodes). Sending `check` makes it count: a row that differs breaks the claim, and the deposit goes to the person who found it, in the same transaction. Once Xnor is on mainnet, judges can do this without a wallet, because a gas helper pays for the check.
+After that, **anyone can check any row**. Asking is free (an `eval` call, compared on two nodes). Sending `check` makes it count: a row that differs breaks the claim, and the deposit goes to whoever sent the check, in the same transaction. Once Xnor is on mainnet, judges can do this without a wallet: a gas helper sends the check for them, and the caught deposit refills its tank.
 
 A sponsor can put a **bounty** on a spec. When it closes, and one more day has passed for catching mistakes, the smallest circuit still standing wins it. The gate count comes from TapeOut's own `circuitInfo`, which counts through REFs, so a circuit cannot look small by wrapping a bigger one.
 
@@ -83,7 +83,7 @@ Testing every row once is easy for a small circuit and impossible to keep doing 
 
 Equivalence checkers and formal tools (Yosys, SymbiYosys) prove a design matches a reference, but off chain, for whoever runs them, with nothing at stake. Bug bounty platforms pay for found bugs through manual triage. Design contests rank by size or speed, but correctness is checked by the organizer. Xnor puts the reference (the answer sheet), the check (`eval`) and the payment in one contract on X Layer, where anyone can run them.
 
-Stage, honestly: a working product. The contract, six specs, the demo circuits and their claims (some wrong on purpose, for judges to catch) and two demo bounties on X Layer mainnet, launched with the same scripts that were rehearsed on a fork of mainnet state. No outside sponsor yet, and no audit yet.
+Stage, honestly: a working product that is not launched yet. Everything that reads TapeOut is live on X Layer mainnet. The contract, six specs, the demo circuits and their claims (some wrong on purpose, for judges to catch) and two demo bounties run on a fork of mainnet state, set up by the same scripts the launch will use. No outside sponsor yet, and no audit yet.
 
 ## Known limits
 
