@@ -1,0 +1,440 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/funnel-display';
+@import '@fontsource-variable/funnel-sans';
+@import '@fontsource-variable/jetbrains-mono';
+
+/* Xnor reads like a component datasheet. Two themes: "datasheet" (light) and "cleanroom" (dark).
+   Colour roles are strict: yellow means a wire is HIGH and nothing else; dark blue is for actions and the
+   "equal" verdict; a mismatch is a hatched band with ≠, never red. */
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme {
+  --font-display: 'Funnel Display Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Funnel Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-sheet-2: var(--sheet-2);
+  --color-ink: var(--ink);
+  --color-slate: var(--slate);
+  --color-rule: var(--rule);
+  --color-cobalt: var(--cobalt);
+  --color-on-cobalt: var(--on-cobalt);
+  --color-cobalt-soft: var(--cobalt-soft);
+  --color-signal: var(--signal);
+  --color-wire: var(--wire-low);
+}
+
+:root,
+[data-theme='light'] {
+  --paper: #f4f6f8;
+  --sheet: #ffffff;
+  --sheet-2: #eef1f5;
+  --ink: #11161d;
+  --slate: #5b6675;
+  --rule: #d6dce4;
+  --cobalt: #1b3f8b;
+  --on-cobalt: #ffffff;
+  --cobalt-soft: #e3eaf7;
+  --signal: #ffc400;
+  --wire-low: #a9b3c1;
+  --hatch: color-mix(in srgb, var(--ink) 62%, transparent);
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --paper: #0b0d10;
+  --sheet: #12161b;
+  --sheet-2: #181d24;
+  --ink: #e8ecf1;
+  --slate: #8a95a5;
+  --rule: #252c36;
+  --cobalt: #86a8f5;
+  --on-cobalt: #0b0d10;
+  --cobalt-soft: #17233a;
+  --signal: #ffd23f;
+  --wire-low: #3d4756;
+  --hatch: color-mix(in srgb, var(--ink) 55%, transparent);
+  color-scheme: dark;
+}
+
+/* Base and component rules sit in Tailwind's layers, so a utility on an element (px-5, text-[1.1rem]) wins. */
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    line-height: 1.55;
+  }
+
+  ::selection {
+    background: var(--cobalt);
+    color: var(--on-cobalt);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* ───── Type ───── */
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 640;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
+    font-feature-settings: 'ss01';
+  }
+  h1.display {
+    font-size: clamp(2.35rem, 4.6vw, 4rem);
+  }
+  h2.display {
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    line-height: 1.1;
+  }
+  h3.display {
+    font-size: 1.25rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .lede {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--slate);
+    max-width: 62ch;
+  }
+  .measure {
+    max-width: 68ch;
+  }
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    font-variant-ligatures: none;
+  }
+  .nums {
+    font-variant-numeric: tabular-nums;
+  }
+  .caption {
+    font-size: 0.8125rem;
+    color: var(--slate);
+    line-height: 1.45;
+  }
+
+  /* ───── Surfaces ───── */
+
+  .sheet {
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+  }
+  .well {
+    background: var(--sheet-2);
+    border-radius: 10px;
+  }
+  .hairline {
+    border-color: var(--rule);
+  }
+
+  /* A datasheet section: a title on a rule, the way part sheets head their tables. */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 0.4rem;
+    margin-bottom: 1.1rem;
+  }
+  .section-head > :last-child:not(:first-child) {
+    margin-left: auto;
+  }
+
+  /* ───── Controls ───── */
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0 1.05rem;
+    border-radius: 8px;
+    font-weight: 560;
+    font-size: 0.9375rem;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      background-color 120ms,
+      border-color 120ms,
+      color 120ms,
+      transform 120ms;
+    cursor: pointer;
+    user-select: none;
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--cobalt);
+    color: var(--on-cobalt);
+    box-shadow: inset 0 -2px 0 color-mix(in srgb, black 22%, transparent);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--cobalt) 88%, var(--ink));
+  }
+  .btn-quiet {
+    border: 1px solid var(--rule);
+    background: var(--sheet);
+    color: var(--ink);
+  }
+  .btn-quiet:hover:not(:disabled) {
+    border-color: var(--slate);
+  }
+  .btn-ghost {
+    color: var(--ink);
+    padding: 0 0.6rem;
+  }
+  .btn-ghost:hover {
+    background: var(--sheet-2);
+  }
+  .btn-sm {
+    min-height: 2rem;
+    padding: 0 0.7rem;
+    font-size: 0.875rem;
+    border-radius: 7px;
+  }
+
+  .link {
+    color: var(--cobalt);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+  /* A text button inside a sentence: the same look, with a touch area of at least 24px that does not move the text. */
+  button.link {
+    position: relative;
+  }
+  button.link::after {
+    content: '';
+    position: absolute;
+    inset: -6px -3px;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--sheet);
+    color: var(--ink);
+  }
+  .field:focus {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 0;
+    border-color: transparent;
+  }
+
+  /* ───── Verdicts ───── */
+
+  .hatch {
+    background-image: repeating-linear-gradient(-45deg, var(--hatch) 0 1.5px, transparent 1.5px 6px);
+  }
+  .verdict-eq {
+    background: var(--cobalt);
+    color: var(--on-cobalt);
+  }
+  .verdict-ne {
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    background-color: var(--sheet);
+    background-image: repeating-linear-gradient(-45deg, var(--hatch) 0 1.5px, transparent 1.5px 6px);
+  }
+
+  /* A HIGH bit, wherever it appears. */
+  .hi {
+    background: var(--signal);
+    color: #11161d;
+  }
+
+  /* ───── Schematic ───── */
+
+  .wire {
+    fill: none;
+    stroke: var(--wire-low);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    transition: stroke 140ms ease-out;
+    transition-delay: calc(var(--d, 0) * 55ms);
+  }
+  .wire.on {
+    stroke: var(--signal);
+    stroke-width: 2.2;
+  }
+  .unpowered .wire {
+    stroke: var(--rule);
+    transition-duration: 0ms;
+    transition-delay: 0ms;
+  }
+  .wave .wire {
+    transition-duration: 260ms;
+    transition-delay: calc(var(--d, 0) * 150ms + 250ms);
+  }
+  .gate-body {
+    fill: var(--sheet);
+    stroke: var(--ink);
+    stroke-width: 1.4;
+  }
+  .pin-dot {
+    fill: var(--wire-low);
+    transition: fill 140ms;
+    transition-delay: calc(var(--d, 0) * 55ms);
+  }
+  .pin-dot.on {
+    fill: var(--signal);
+  }
+  .unpowered .pin-dot {
+    fill: var(--rule);
+  }
+  .wave .pin-dot {
+    transition-delay: calc(var(--d, 0) * 150ms + 250ms);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wire,
+    .pin-dot,
+    .wave .wire,
+    .wave .pin-dot {
+      transition: none !important;
+    }
+  }
+
+  /* ───── Editor ───── */
+
+  .editor {
+    position: relative;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    font-variant-ligatures: none;
+    tab-size: 2;
+  }
+  .editor textarea,
+  .editor pre {
+    margin: 0;
+    padding: 0.9rem 1rem 0.9rem 3.2rem;
+    white-space: pre;
+    overflow: auto;
+    font: inherit;
+    letter-spacing: 0;
+  }
+  .editor textarea {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    resize: none;
+    color: transparent;
+    caret-color: var(--ink);
+    background: transparent;
+    border: 0;
+    outline: none;
+  }
+  .editor pre {
+    pointer-events: none;
+    min-height: 100%;
+  }
+  .editor .gutter {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2.4rem;
+    padding: 0.9rem 0;
+    text-align: right;
+    color: var(--slate);
+    opacity: 0.6;
+    user-select: none;
+    pointer-events: none;
+  }
+  .tok-kw {
+    color: var(--cobalt);
+    font-weight: 600;
+  }
+  .tok-op {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .tok-num {
+    color: var(--slate);
+  }
+  .tok-com {
+    color: var(--slate);
+    font-style: italic;
+  }
+  .tok-err {
+    text-decoration: underline wavy var(--ink);
+    text-underline-offset: 4px;
+  }
+
+  /* ───── Bits ───── */
+
+  .bit {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 1px solid var(--rule);
+    color: var(--slate);
+  }
+  .bit.hi {
+    border-color: transparent;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -999px;
+  }
+  .skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 100;
+    background: var(--sheet);
+    padding: 0.5rem 0.75rem;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}

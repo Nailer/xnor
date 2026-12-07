@@ -1,0 +1,133 @@
+{
+  "generated": "node scripts/specs.ts",
+  "specs": [
+    {
+      "slug": "majority",
+      "label": "Majority of three",
+      "name": "Majority of three",
+      "blurb": "Yes when at least two of three voters say yes. The classic tie-breaker for a three-person group.",
+      "source": "// Yes when at least two of three friends say yes\nin a, b, c\nout yes = (a and b) or (a and c) or (b and c)",
+      "nIn": 3,
+      "nOut": 1,
+      "table": "0x0000000100010101",
+      "gates": 6
+    },
+    {
+      "slug": "adult",
+      "label": "Adult check",
+      "name": "Adult check (age 18 or more)",
+      "blurb": "A 7-bit age goes in; yes comes out when it is 18 or more. The gate an app puts in front of age-limited features.",
+      "source": "// A 7-bit age (0 to 127). Yes when 18 or more.\nin age[7]\nout adult = age >= 18",
+      "nIn": 7,
+      "nOut": 1,
+      "table": "0x0000000000000000000000000000000000000101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101",
+      "gates": 14
+    },
+    {
+      "slug": "votes4",
+      "label": "Count four votes",
+      "name": "Count four votes",
+      "blurb": "Four yes/no votes in; how many said yes comes out, as a 3-bit number.",
+      "source": "// How many of four votes are yes (0 to 4)\nin v[4]\nout yes[3] = count(v)",
+      "nIn": 4,
+      "nOut": 3,
+      "table": "0x00010102010202030102020302030304",
+      "gates": 29
+    },
+    {
+      "slug": "add2",
+      "label": "Add two numbers",
+      "name": "Add two 2-bit numbers",
+      "blurb": "Two numbers from 0 to 3 go in; their sum, 0 to 6, comes out. The first step of every counter and score.",
+      "source": "// Add two 2-bit numbers\nin x[2], y[2]\nout sum[3] = x + y",
+      "nIn": 4,
+      "nOut": 3,
+      "table": "0x00010203010203040203040503040506",
+      "gates": 14
+    },
+    {
+      "slug": "mux",
+      "label": "Pick one of two",
+      "name": "Pick one of two (a multiplexer)",
+      "blurb": "A switch s picks which of two wires comes out: x when s is 0, y when s is 1.",
+      "source": "// Pick x when s is 0, y when s is 1\nin s, x, y\nout z = s ? y : x",
+      "nIn": 3,
+      "nOut": 1,
+      "table": "0x0000010000010101",
+      "gates": 4
+    },
+    {
+      "slug": "bigger",
+      "label": "Bigger than",
+      "name": "Is a bigger than b? (two 4-bit numbers)",
+      "blurb": "Two numbers from 0 to 15 go in; yes comes out when the first is bigger. The rule behind every high score.",
+      "source": "// Is a bigger than b? (two 4-bit numbers)\nin a[4], b[4]\nout bigger = a > b",
+      "nIn": 8,
+      "nOut": 1,
+      "table": "0x00010101010101010101010101010101000001010101010101010101010101010000000101010101010101010101010100000000010101010101010101010101000000000001010101010101010101010000000000000101010101010101010100000000000000010101010101010101000000000000000001010101010101010000000000000000000101010101010100000000000000000000010101010101000000000000000000000001010101010000000000000000000000000101010100000000000000000000000000010101000000000000000000000000000001010000000000000000000000000000000100000000000000000000000000000000",
+      "gates": 30
+    }
+  ],
+  "circuits": [
+    {
+      "slug": "majority-6",
+      "spec": "majority",
+      "note": "Correct: the compiler output for the majority spec.",
+      "source": "// Yes when at least two of three friends say yes\nin a, b, c\nout yes = (a and b) or (a and c) or (b and c)",
+      "nIn": 3,
+      "nOut": 1,
+      "gates": 6,
+      "depth": 4,
+      "ref": "0x02839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000200000302839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000200000402839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000500000602839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000700000702839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000300000402839bdd6fa7a66416a609a735e11de5411b98574e00000000000000690201000008000009",
+      "nand": "0x000000020000030000000200000400000005000006000000070000070000000300000400000008000009"
+    },
+    {
+      "slug": "majority-cheat",
+      "spec": "majority",
+      "note": "Wrong on purpose: \"a and (b or c)\" agrees on 7 of 8 rows but says no on row 6 (b and c yes, a no). It is the smallest claim, so it wins unless someone catches it.",
+      "source": "// Looks right, and is one gate smaller...\nin a, b, c\nout yes = a and (b or c)",
+      "nIn": 3,
+      "nOut": 1,
+      "gates": 5,
+      "depth": 4,
+      "ref": "0x02839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000300000302839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000400000402839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000500000602839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000200000702839bdd6fa7a66416a609a735e11de5411b98574e00000000000000690201000008000008",
+      "nand": "0x0000000300000300000004000004000000050000060000000200000700000008000008"
+    },
+    {
+      "slug": "adult-gate",
+      "spec": "adult",
+      "note": "Correct: the compiler output for the adult check.",
+      "source": "// A 7-bit age (0 to 127). Yes when 18 or more.\nin age[7]\nout adult = age >= 18",
+      "nIn": 7,
+      "nOut": 1,
+      "gates": 14,
+      "depth": 10,
+      "ref": "0x02839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000800000802839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000700000702839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000500000502839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000300000302839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000400000402839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000c00000d02839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000e00000e02839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000b00000f02839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100001000001002839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000600001102839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000600001202839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000a00001302839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100001400001402839bdd6fa7a66416a609a735e11de5411b98574e00000000000000690201000009000015",
+      "nand": "0x00000008000008000000070000070000000500000500000003000003000000040000040000000c00000d0000000e00000e0000000b00000f0000001000001000000006000011000000060000120000000a0000130000001400001400000009000015"
+    },
+    {
+      "slug": "majority-cheat-b",
+      "spec": "majority",
+      "note": "Wrong on purpose: \"b and (a or c)\" agrees on 7 of 8 rows but says no on row 5 (a and c yes, b no).",
+      "source": "// Another one gate smaller...\nin a, b, c\nout yes = b and (a or c)",
+      "nIn": 3,
+      "nOut": 1,
+      "gates": 5,
+      "depth": 4,
+      "ref": "0x02839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000200000202839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000400000402839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000500000602839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000300000702839bdd6fa7a66416a609a735e11de5411b98574e00000000000000690201000008000008",
+      "nand": "0x0000000200000200000004000004000000050000060000000300000700000008000008"
+    },
+    {
+      "slug": "majority-cheat-c",
+      "spec": "majority",
+      "note": "Wrong on purpose: \"c and (a or b)\" agrees on 7 of 8 rows but says no on row 3 (a and b yes, c no).",
+      "source": "// And one more...\nin a, b, c\nout yes = c and (a or b)",
+      "nIn": 3,
+      "nOut": 1,
+      "gates": 5,
+      "depth": 4,
+      "ref": "0x02839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000200000202839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000300000302839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000500000602839bdd6fa7a66416a609a735e11de5411b98574e0000000000000069020100000400000702839bdd6fa7a66416a609a735e11de5411b98574e00000000000000690201000008000008",
+      "nand": "0x0000000200000200000003000003000000050000060000000400000700000008000008"
+    }
+  ]
+}

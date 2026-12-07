@@ -1,0 +1,21 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.key
+
+# build output
+node_modules/
+dist/
+contracts/out/
+contracts/cache/
+contracts/broadcast/*/31337/
+contracts/broadcast/*/dry-run/
+# fork rehearsals: their addresses exist only on a local copy of X Layer
+contracts/deployments/local*.json
+.vercel/
+.DS_Store
+*.log
+
+# DeWEB build (the copy stored on X Layer)
+dist-deweb/
