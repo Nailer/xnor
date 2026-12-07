@@ -97,8 +97,10 @@ export default function Proof() {
     <Page>
       <h1 className="display">Proof</h1>
       <p className="lede mt-3">
-        Every number in Xnor is read from X Layer while you watch; nothing is stored on a server of ours. Here are the contracts, the records Xnor’s launch made, the rules
-        the contract enforces, and commands to check each of them yourself.
+        Every number in Xnor is read from X Layer while you watch; nothing is stored on a server of ours.{' '}
+        {deployment
+          ? 'Here are the contracts, the records Xnor’s launch made, the rules the contract enforces, and commands to check each of them yourself.'
+          : 'Here are the TapeOut contracts Xnor reads, the nodes it asks, and commands to check each of them yourself.'}
       </p>
       {ON_FORK && <p className="mt-4 well p-3 text-sm">This copy is reading a local fork of X Layer mainnet, so the addresses below are the fork’s.</p>}
 
